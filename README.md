@@ -10,6 +10,10 @@ node measures for a chosen target device (the phone in your pocket), matches
 the vector against a small map of measured spots, and estimates which
 room/region the target is in.
 
+![Illustrative signal-strength comparison and three checks before publishing a room estimate](docs/figures/fingerprint-decision.svg)
+
+After calibration, the matcher can name a spot or publish nothing. The picture shows signal space, not a real house or collected data. The repository records a synthetic end-to-end check; real room-level accuracy has not been measured.
+
 **Status:** plumbing is live end-to-end on the home broker. RSSI firmware
 (report phase + same-boot publish), the collector, calibrator and matcher all
 run; `pi/inject.py` proved a full synthetic floor-to-broker trip (sighting →
