@@ -84,3 +84,17 @@ WiFi credentials live only in the gitignored `config.h`. Fingerprint maps
 reference your own devices, so `pi/spots.json` and raw dumps are gitignored
 too. If content with identifiers ever needs to live here, it does so only in
 a gitignored local file — never in a commit.
+
+## Project pictures
+
+![Project view](docs/showcase/project-view.png)
+
+Decision field from actual fingerprint matcher on synthetic calibration vectors. Not an estimate of real location accuracy.
+
+![Calibration medians](docs/showcase/calibration-medians.png)
+
+One deliberately extreme sample on each receiver does not become its reference value; the middle reading is retained. Provenance: Ran median_per_board on two fixed synthetic 7-value receiver arrays. Dot sequences are inputs in collection order; horizontal lines are actual outputs. No location error estimate.
+
+![Refusal cases](docs/showcase/refusal-cases.png)
+
+Each fixture returns no spot. The reason distinguishes missing evidence, a close tie and a bad distance match. Provenance: Called best_match with the two synthetic reference vectors and each input fixture, asserting its refusal reason. The partial-fleet fixture adds a one-node reference, matching the repository test policy.
